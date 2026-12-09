@@ -1,1 +1,27 @@
 *.txt
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+
+# Local VS Code settings
+.vscode/
