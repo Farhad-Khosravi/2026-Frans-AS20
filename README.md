@@ -1,8 +1,8 @@
 # Linux RECON Script
 
-**Frans Schartaus Handelsinstitut | IT & Cybersecurity Specialist | Applied Script (AS20) | 2026**
+**Bash | Linux | Cybersecurity | 2026**
 
-[Svenska](#svenska) | [English](#english) | [Commands / Kommandon](#commands--kommandon) | [Screenshot](#screenshot)
+[Svenska](#svenska) | [English](#english) | [Kommandon / Commands](#kommandon--commands) | [Filstruktur / Repository Structure](#filstruktur--repository-structure) | [Skärmdump / Screenshot](#skärmdump--screenshot)
 
 ---
 
@@ -10,7 +10,7 @@
 
 ### Om projektet
 
-Ett grundläggande RECON-skript skrivet i Bash, utvecklat som en del av kursen Applied Script inom utbildningen IT- och cybersäkerhetsspecialist vid Frans Schartaus Handelsinstitut.
+Ett grundläggande RECON-skript skrivet i Bash, utvecklat som ett utbildningsprojekt inom Linux, skriptprogrammering och cybersäkerhet.
 
 Skriptet använder 14 informationsinsamlande kommandon för att identifiera och presentera information inom fem områden:
 
@@ -48,7 +48,7 @@ Skriptet behöver inte köras som root och ändrar inga system- eller nätverksi
 
 ### About the project
 
-A basic Linux reconnaissance (RECON) script written in Bash, developed as part of the Applied Script course within the IT and Cybersecurity Specialist programme at Frans Schartaus Handelsinstitut, Sweden.
+A basic Linux reconnaissance (RECON) script written in Bash, developed as an educational project in Linux, scripting and cybersecurity.
 
 The script uses 14 information-gathering commands to identify and present information across five categories:
 
@@ -82,42 +82,52 @@ The script does not require root privileges and does not modify system or networ
 
 ---
 
-## Commands / Kommandon
+## Kommandon / Commands
 
-| Command | Svenska | English |
+| Kommando / Command | Svenska | English |
 |---|---|---|
 | `date` | Datum och tid | Date and time |
 | `uname -a` | System- och kernelinformation | System and kernel information |
 | `hostname` | Datornamn | Hostname |
 | `uptime` | Drifttid och systembelastning | System uptime and load |
 | `whoami` | Aktuell användare | Current user |
-| `id` | Användar-ID och grupper | User ID and group memberships |
+| `id` | Användar-ID och grupptillhörigheter | User ID and group memberships |
 | `lscpu` | Processorinformation | CPU information |
 | `free -h` | Minnesanvändning | Memory usage |
-| `df -h /` | Diskutrymme | Root filesystem disk usage |
+| `df -h /` | Diskutrymme för rotfilsystemet | Root filesystem disk usage |
 | `ps aux` | Information om processer | Running processes |
 | `sudo -V` | Installerad Sudo-version | Installed Sudo version |
 | `ifconfig -a` | Nätverksgränssnitt | Network interfaces |
 | `ip route` | Routingtabell | Routing table |
 | `ss -tuln` | Lyssnande TCP- och UDP-portar | Listening TCP and UDP ports |
 
+Ytterligare kommandon som `grep`, `sed` och `awk` används för att filtrera och formatera den insamlade informationen.
+
 Additional commands such as `grep`, `sed` and `awk` are used to filter and format the collected information.
-
-## Repository structure / Filstruktur
-
-| File | Description |
-|---|---|
-| `README.md` | Bilingual project documentation |
-| `script.sh` | Bash reconnaissance script |
-| `dump.png` | Screenshot of the script in action |
-| `.gitignore` | Rules for excluding generated and unwanted files |
-
-## Screenshot
-
-Example of the script running in Kali Linux.
-
-![Linux RECON script running in Kali Linux](dump.png)
 
 ---
 
-Developed as an educational project in Bash scripting, Linux and cybersecurity.
+## Filstruktur / Repository Structure
+
+| Fil / File | Svenska | English |
+|---|---|---|
+| `README.md` | Tvåspråkig projektdokumentation | Bilingual project documentation |
+| `script.sh` | RECON-skript skrivet i Bash | Bash reconnaissance script |
+| `dump.png` | Skärmdump av skriptets utdata | Screenshot of the script output |
+| `.gitignore` | Regler för att exkludera genererade och oönskade filer | Rules for excluding generated and unwanted files |
+
+---
+
+## Skärmdump / Screenshot
+
+Exempel på skriptets utdata vid körning i Kali Linux.
+
+Example of the script output when running on Kali Linux.
+
+![RECON-skriptets utdata i Kali Linux / RECON script output in Kali Linux](dump.png)
+
+---
+
+Utvecklat som ett utbildningsprojekt inom Bash, Linux och cybersäkerhet.
+
+Developed as an educational project in Bash, Linux and cybersecurity.
