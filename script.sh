@@ -7,7 +7,7 @@
 # Use cases: system administration, troubleshooting and security analysis.
 #
 # Originalmall / Original template: Frans Schartau
-# Last Update: 2026-12-09
+# Last Update: 2026-12-13
 
 # Färgkoder / Colour codes
 GREEN='\033[0;32m'
@@ -88,6 +88,30 @@ echo
 
 echo "Lyssnande TCP- och UDP-portar / Listening TCP and UDP ports:"
 ss -tuln
+echo
+
+# 6. SÄKERHETSKONTROLLER / SECURITY CHECKS (LinPEAS)
+# Source: https://github.com/peass-ng/PEASS-ng
+# Release: 20261207-948540be
+
+echo -e "\n${GREEN}[+] 6. SÄKERHETSKONTROLLER / SECURITY CHECKS (LinPEAS)${XX}"
+
+# Check 1: IP forwarding
+# Adapted from linpeas.sh, lines 15626-15629
+# Original command: sysctl "$sysctl_var"
+
+echo "IP-vidarebefordran / IP forwarding:"
+echo "0 = Inaktiverad / Disabled, 1 = Aktiverad / Enabled"
+sysctl net.ipv4.ip_forward net.ipv6.conf.all.forwarding
+echo
+
+# Check 2: NetworkManager file permissions
+# Adapted from linpeas.sh, lines 21024-21025
+# Original commands: ls -ld "$f" and ls -ld "$ff"
+
+echo "Nätverksprofilernas filbehörigheter / Network profile permissions:"
+ls -ld /etc/NetworkManager/system-connections
+ls -ld /etc/NetworkManager/system-connections/*.nmconnection
 echo
 
 # Avslutning / Completion
