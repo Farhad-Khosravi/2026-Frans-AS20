@@ -131,3 +131,13 @@ Example of the script output when running on Kali Linux.
 Utvecklat som ett utbildningsprojekt inom Bash, Linux och cybersäkerhet.
 
 Developed as an educational project in Bash, Linux and cybersecurity.
+
+---
+
+## Kommitsignering / Commit Signing
+
+Nya lokala commits signeras kryptografiskt med en dedikerad
+Ed25519-nyckel för att stärka autenticitet och integritet.
+
+New local commits are cryptographically signed using a dedicated
+Ed25519 key to strengthen authenticity and integrity.
