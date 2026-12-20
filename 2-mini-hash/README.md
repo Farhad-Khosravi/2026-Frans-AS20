@@ -34,3 +34,17 @@ och Git och GitHub för versionshantering och dokumentation.
 
 MD5 används uteslutande i utbildningssyfte i denna övning.
 Metoden är olämplig för lagring av riktiga användarlösenord.
+---
+
+## PWNED! 🔓
+
+All 10 password hashes successfully cracked!
+
+- Hash algorithm: MD5
+- Password length: 11 digits
+- Recovered: 10/10
+- Cracking time: 39 minutes, 58 seconds
+
+![Pwned](pwned.png)
+
+Cracked by: Jonathan Bornhed
