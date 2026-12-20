@@ -1,4 +1,6 @@
-*.txt
+/1-mini-linux/**/*.txt
+/1-mini-linux/linpeas.sh
+/1-mini-linux/vuln.sh
 
 # Operating system files
 Thumbs.db
@@ -26,5 +28,3 @@ venv/
 # Local VS Code settings
 .vscode/
 
-/linpeas.sh
-/vuln.sh
