@@ -32,6 +32,7 @@ and verify security events.
 |---|---|
 | `av-test.py` | Python script for antivirus testing |
 | `get-telemetry.ps1` | PowerShell script for Defender event retrieval |
+| `vt-lookup.py` | Python script for VirusTotal API hash lookups |
 | `dump.png` | Screenshot documenting the test results |
 | `README.md` | Exercise documentation and findings |
 
@@ -173,3 +174,92 @@ antivirus protection enabled throughout the exercise.
 
 Antivirus testing should only be conducted in authorised
 environments where potential security alerts are understood.
+
+## Bonus 1 – VirusTotal Hash Lookup
+
+### Purpose
+
+The purpose of this bonus exercise was to automate file
+reputation lookups using the VirusTotal API and Python.
+
+The script accepts a SHA-256 hash, validates its format,
+retrieves the corresponding file report and presents a
+summary of the detection results in the terminal.
+
+### Requirements
+
+- Python 3
+- PowerShell 7.1 or later for the commands below
+- VirusTotal Community account
+- VirusTotal API key
+- Internet connection
+
+No additional Python packages are required.
+
+### Configuration
+
+The API key is retrieved from an environment variable
+and is never hardcoded into the source code.
+
+```powershell
+$env:VT_API_KEY = Read-Host "Enter VirusTotal API key" -MaskInput
+```
+
+### Usage
+
+```powershell
+python .\vt-lookup.py
+```
+
+Enter a SHA-256 hash when prompted.
+
+Alternatively, calculate the hash of a local file and
+pass it directly to the script using PowerShell.
+
+```powershell
+(Get-FileHash .\vt-lookup.py -Algorithm SHA256).Hash | python .\vt-lookup.py
+```
+
+### HTTP Status Code Handling
+
+| Status code | Description |
+|---|---|
+| 200 | File report successfully retrieved |
+| 401 | Authentication failure |
+| 404 | File report unavailable |
+| 429 | API rate limit or quota exceeded |
+
+The script also handles invalid input, missing API keys,
+network failures and incomplete API responses.
+
+### Test Results
+
+| Test | Result | Exit code |
+|---|---|---|
+| Invalid SHA-256 input | Rejected | 1 |
+| EICAR SHA-256 lookup | HTTP 200 | 0 |
+| Local script SHA-256 lookup | HTTP 404 | 1 |
+
+### EICAR Detection Summary
+
+| Classification | Security engines |
+|---|---|
+| Malicious | 66 |
+| Suspicious | 0 |
+| Harmless | 0 |
+| Undetected | 2 |
+
+The API results matched the results previously observed
+through the VirusTotal web interface.
+
+The lookup of my own Python script returned HTTP 404,
+demonstrating how the script handles an unknown file hash.
+
+An unknown file should not automatically be considered safe.
+
+### Lessons Learned
+
+This exercise provided practical experience in API integration,
+HTTP requests, JSON parsing, input validation, error handling
+and secure management of API credentials.
+
