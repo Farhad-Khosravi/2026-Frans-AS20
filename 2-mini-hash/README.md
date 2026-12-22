@@ -1,9 +1,9 @@
 # Exercise 2 – Hashing and Password Security
 
 I tested an 11-digit password policy using ten randomly generated passwords.
-My partner recovered **all ten passwords in 39 minutes and 58 seconds**.
+My partner reported recovering **all ten passwords in 39 minutes and 58 seconds**.
 
-All ten passwords were synthetic. No real account credentials were used.
+All ten passwords were synthetic.
 
 ## Password policy and test data
 
@@ -104,7 +104,7 @@ Although the generated passwords contained 11 characters, they consisted exclusi
 
 The use of unsalted MD5 also made the hashes suitable for rapid offline testing.
 
-My partner successfully recovered all ten passwords in **39 minutes and 58 seconds**.
+Unsalted MD5 is unsuitable for storing real account passwords.
 
 These findings apply specifically to the tested password policy and hashing method. They do not represent the security of all 11-character passwords.
 
@@ -117,22 +117,15 @@ These findings apply specifically to the tested password policy and hashing meth
 | `crack-hash.sh` | Bash script for the password assessment |
 | [`pwned.png`](pwned.png) | Screenshot of my partner’s result |
 | `ssm-pin2.py` | My Python submission for Bonus 1 |
-| `README.md` | Password policy, generator instructions and findings |
+| `crack-yescrypt.sh` | My Bash submission for Bonus 2 |
+| `README.md` | Exercise instructions, test results and both bonus tasks |
 
-## Peer review and findings
+## Peer review
 
 My partner submitted the screenshot and a short report through
 [pull request #1](https://github.com/Farhad-Khosravi/2026-Frans-AS20/pull/1).
 I reviewed the submission and merged it into `main`. The original report
 appears at the end of this page.
-
-The password policy specified both a length and a character set. Each
-password was 11 characters long, but every character had to be a digit.
-The exercise also used unsalted MD5, which is unsuitable for storing
-real account passwords.
-
-We tested one policy with one hash function. The recorded time describes
-that test alone. It cannot tell us how much each factor affected the result.
 
 ## Bonus 1 – SSM-PIN2
 
@@ -141,13 +134,13 @@ The challenge explored how repeated hashing affects the protection of a
 short numeric PIN. It illustrated the distinction between the rules for
 choosing a PIN and the method used to store it.
 
-## Bonus 2: Dictionary attack against yescrypt with John the Ripper
+## Bonus 2 – Dictionary attack against yescrypt with John the Ripper
 
 ### Purpose and lab setup
 
 This exercise tests a yescrypt password hash using John the Ripper and the RockYou wordlist, then automates the workflow in a Bash script.
 
-I used a dedicated test account named `kali2` with the lab password `kali`. This adapts the assignment’s example so that my normal `kali` account and its password remain unchanged. All testing was performed locally in my own Kali VM.
+I used a dedicated test account in my local Kali Linux virtual machine. I expired it after testing. My regular account and its password remained unchanged.
 
 Only the test account’s records were extracted. The working files were stored in `~/lab-john/`, outside the Git repository.
 
@@ -201,7 +194,7 @@ The initial manual dictionary attack recovered the lab password after **9 minute
 The subsequent script test used `kali2.shadow` as input and displayed:
 
 ```text
-kali2:kali
+kali2:[redacted]
 
 1 password hash cracked, 0 left
 ```
