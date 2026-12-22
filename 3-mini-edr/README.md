@@ -25,6 +25,8 @@ and verify security events.
 | Windows Event Viewer | Manual log investigation |
 | VirusTotal | Threat intelligence and hash verification |
 | Git and GitHub | Version control and documentation |
+| GitHub Actions | Continuous integration |
+| ClamAV | Automated malware scanning |
 
 ## Files in this Directory
 
@@ -263,3 +265,40 @@ This exercise provided practical experience in API integration,
 HTTP requests, JSON parsing, input validation, error handling
 and secure management of API credentials.
 
+## Bonus 2 – GitHub Actions CI Pipeline
+
+### Purpose
+
+The purpose of this bonus exercise was to implement an
+automated malware scanning pipeline using GitHub Actions
+and ClamAV.
+
+The [workflow](../.github/workflows/malware-scan.yml)
+runs on pushes to main and pull requests targeting main.
+
+An active branch protection ruleset requires pull requests
+and a successful ClamAV Scan before merging.
+
+### Verification Results
+
+| Test | Result | Exit code | Merge permitted |
+|---|---|---|---|
+| Initial repository scan | Passed | 0 | N/A |
+| EICAR test file added | Failed | 1 | No |
+| EICAR test file removed | Passed | 0 | Yes |
+
+ClamAV identified the harmless EICAR test file as
+`Eicar-Signature` and GitHub blocked the merge.
+
+After removing the test file, the scan passed and merging
+became available again.
+
+Verification evidence is available in pull request #2.
+
+### Lessons Learned
+
+This exercise demonstrated how automated security checks
+and branch protection can prevent potentially unsafe code
+from being merged into the main branch.
+
+The test pull request was closed without merging.

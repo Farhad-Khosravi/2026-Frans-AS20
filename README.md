@@ -1,38 +1,32 @@
-# Applied Script – AS20
+# Scripting and Cybersecurity Exercises
 
-## English summary
+## Overview
 
-This repository contains my individual coursework for the
-Applied Script course at Frans Schartaus Handelsinstitut.
+This repository contains practical scripting and cybersecurity
+exercises covering system administration, password security,
+endpoint security and automation.
 
-Through practical exercises in Bash and Python, I explore
-Linux system administration, cybersecurity, password security
-and automation.
+The exercises demonstrate practical experience with Bash,
+Python, PowerShell, version control and automated security
+testing.
 
-I use Git and GitHub for version control, documentation
-and collaboration throughout the course.
+## Exercises
 
----
-
-## Om projektet
-
-Detta repository innehåller mina individuella övningar inom
-kursen Applied Script på Frans Schartaus Handelsinstitut.
-
-Syftet med övningarna är att utveckla mina kunskaper inom
-skriptprogrammering, automatisering, informationssäkerhet
-och versionshantering.
-
-## Övningar
-
-| Övning | Beskrivning |
+| Exercise | Description |
 |---|---|
-| [Övning 1 – Linux](./1-mini-linux/) | Insamling och presentation av systeminformation i Linux med Bash. |
-| [Övning 2 – Hashning](./2-mini-hash/) | Undersökning av hashfunktioner, lösenordssäkerhet och lösenordspolicyer. |
+| [Exercise 1 – Linux](./1-mini-linux/) | System information gathering and security analysis using Bash. |
+| [Exercise 2 – Hashing](./2-mini-hash/) | Hash functions, password security and password policies. |
+| [Exercise 3 – Antivirus and EDR](./3-mini-edr/) | Antivirus testing, security telemetry, VirusTotal integration and automated malware scanning. |
 
-## Tekniker och verktyg
+## Technologies and Tools
 
 - Bash
 - Python
+- PowerShell
 - Kali Linux
-- Git och GitHub
+- Windows
+- Git and GitHub
+- GitHub Actions
+- Microsoft Defender Antivirus
+- VirusTotal
+- ClamAV
