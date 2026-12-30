@@ -1,8 +1,8 @@
-# Linux RECON Script
+# Exercise 1 – Linux RECON Script
 
 **Bash | Linux | Cybersecurity | 2026**
 
-[Svenska](#svenska) | [English](#english) | [Kommandon / Commands](#kommandon--commands) | [LinPEAS](#säkerhetskontroller--security-checks-linpeas) | [Filstruktur / Repository Structure](#filstruktur--repository-structure) | [Skärmdump / Screenshot](#skärmdump--screenshot)
+[Svenska](#svenska) | [English](#english) | [Kommandon / Commands](#kommandon--commands) | [Filstruktur / Repository Structure](#filstruktur--repository-structure) | [Skärmdump / Screenshot](#skärmdump--screenshot) | [Bonus 1 – LinPEAS](#bonus-1--linpeas-security-checks) | [Bonus 2 – SSH](#bonus-2--ssh-commit-signing-on-github)
 
 ---
 
@@ -111,7 +111,28 @@ Additional commands such as `grep`, `sed` and `awk` are used to filter and forma
 
 ---
 
-## Säkerhetskontroller / Security Checks (LinPEAS)
+## Filstruktur / Repository Structure
+
+| Fil / File | Svenska | English |
+|---|---|---|
+| `README.md` | Tvåspråkig projektdokumentation | Bilingual project documentation |
+| `script.sh` | RECON-skript skrivet i Bash | Bash reconnaissance script |
+| `dump.png` | Skärmdump av skriptets utdata | Screenshot of the script output |
+| [`.gitignore`](../.gitignore) | Gemensamma regler för filer som Git ska ignorera i hela projektet | Repository-wide rules for files Git should ignore |
+
+---
+
+## Skärmdump / Screenshot
+
+Exempel på skriptets utdata vid körning i Kali Linux.
+
+Example of the script output when running on Kali Linux.
+
+![RECON-skriptets utdata i Kali Linux / RECON script output in Kali Linux](dump.png)
+
+---
+
+## Bonus 1 – LinPEAS Security Checks
 
 Två säkerhetskontroller har anpassats från LinPEAS, ett verktyg inom PEASS-ng för att identifiera potentiella säkerhetsbrister och möjligheter till lokal behörighetseskalering i Linux.
 
@@ -206,37 +227,59 @@ The network profile check assumes that NetworkManager is used and that the user 
 
 ---
 
-## Filstruktur / Repository Structure
+## Bonus 2 – SSH Commit Signing on GitHub
 
-| Fil / File | Svenska | English |
+### Syfte / Purpose
+
+Målet var att signera commits lokalt med en SSH-nyckel (Secure Shell) så att GitHub kunde verifiera signaturerna och kontrollera att innehållet var oförändrat sedan signeringen.
+
+The goal was to sign commits locally with a Secure Shell (SSH) key so GitHub could verify the signatures and confirm that the signed content had not changed.
+
+### Skapa ett nyckelpar / SSH Key Generation
+
+Exempel med en platshållare för e-postadressen / Example with a placeholder email address
+
+```bash
+ssh-keygen -t ed25519 -C "<email-address>"
+```
+
+| Argument | Svenska | English |
 |---|---|---|
-| `README.md` | Tvåspråkig projektdokumentation | Bilingual project documentation |
-| `script.sh` | RECON-skript skrivet i Bash | Bash reconnaissance script |
-| `dump.png` | Skärmdump av skriptets utdata | Screenshot of the script output |
-| `.gitignore` | Regler för att exkludera genererade och oönskade filer | Rules for excluding generated and unwanted files |
+| `-t` | Anger vilken typ av nyckel som ska skapas. | Selects the type of key to generate. |
+| `ed25519` | Väljer Ed25519 som algoritm för digitala signaturer. | Selects Ed25519 as the digital signature algorithm. |
+| `-C` | Lägger till en kommentar som gör nyckeln lättare att känna igen. | Adds a comment to help identify the key. |
 
----
+### Git och GitHub / Git and GitHub Configuration
 
-## Skärmdump / Screenshot
+Git använde den privata nyckeln lokalt för att signera commits. Den publika nyckeln registrerades som **Signing Key** under **Settings → SSH and GPG keys** på GitHub.
 
-Exempel på skriptets utdata vid körning i Kali Linux.
+Git used the private key locally to sign commits. The public key was registered as a **Signing Key** under **Settings → SSH and GPG keys** on GitHub.
 
-Example of the script output when running on Kali Linux.
+| Git-inställning / Git setting | Svenska | English |
+|---|---|---|
+| `gpg.format` | Värdet `ssh` anger signaturformatet. | The value `ssh` selects the signature format. |
+| `user.signingkey` | Anger vilken nyckel Git ska använda för signering. | Specifies which key Git uses for signing. |
+| `commit.gpgsign` | Värdet `true` aktiverar automatisk signering av commits. | The value `true` enables automatic commit signing. |
 
-![RECON-skriptets utdata i Kali Linux / RECON script output in Kali Linux](dump.png)
+### Verifiering / Verification Results
+
+GitHub har verifierat signaturerna för båda ändringarna från den 13 december 2026. Öppna en commit och klicka på **Verified** för att se signaturuppgifterna.
+
+GitHub verified the signatures on both commits from 13 December 2026. Open either commit and select **Verified** to inspect the signature details.
+
+| Commit | Ändring / Change | GitHub |
+|---|---|---|
+| [`b3d9d0a`](https://github.com/Farhad-Khosravi/2026-Frans-AS20/commit/b3d9d0a0664f954692a8ebff55dda7642e877960) | Document commit signing | **Verified** |
+| [`62dc22a`](https://github.com/Farhad-Khosravi/2026-Frans-AS20/commit/62dc22a33125bb6b39e7b8432d5485cc35a0ac12) | Add LinPEAS security checks | **Verified** |
+
+Skärmbilden visar GitHubs verifiering av SSH-signaturen för `62dc22a`, den commit som lade till de två LinPEAS-kontrollerna.
+
+The screenshot shows GitHub’s verification of the SSH signature for `62dc22a`, the commit that added both LinPEAS checks.
+
+[![GitHub verifierade SSH-signaturen för 62dc22a / GitHub verified the SSH signature for 62dc22a](ssh-verification-62dc22a.webp)](https://github.com/Farhad-Khosravi/2026-Frans-AS20/commit/62dc22a33125bb6b39e7b8432d5485cc35a0ac12)
 
 ---
 
 Utvecklat som ett utbildningsprojekt inom Bash, Linux och cybersäkerhet.
 
 Developed as an educational project in Bash, Linux and cybersecurity.
-
----
-
-## Kommitsignering / Commit Signing
-
-Nya lokala commits signeras kryptografiskt med en dedikerad
-Ed25519-nyckel för att stärka autenticitet och integritet.
-
-New local commits are cryptographically signed using a dedicated
-Ed25519 key to strengthen authenticity and integrity.
